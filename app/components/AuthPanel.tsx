@@ -42,7 +42,7 @@ export default function AuthPanel({ onAuthChange, initialMode = "login" }: { onA
         if(!verification.ok||!verified.success) throw new Error("Bot verification failed. Please try again.");
       }
       const endpoint=mode==="login"?"/auth/v1/token?grant_type=password":"/auth/v1/signup";
-      const r=await fetch(URL+endpoint,{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},body:JSON.stringify({email:email.trim(),password})});
+      const r=await fetch(URL+endpoint,{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},body:JSON.stringify({email:email.trim(),password,...(mode==="signup"&&captchaToken?{gotrue_meta_security:{captcha_token:captchaToken}}:{})})});
       const d=await r.json();
       if(!r.ok)throw new Error(d.msg||d.message||d.error_description||"Authentication failed");
       if(!d.access_token){setMessage("Account created. Check your email to confirm it, then sign in.");setMode("login");return;}
