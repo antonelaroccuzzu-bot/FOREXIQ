@@ -31,7 +31,7 @@ function RunningDaysCounter(){
  return <><b>{days.toLocaleString("en-US")}</b><small className="running-clock">{hours}:{minutes}:{seconds}</small></>;
 }
 
-export default function LandingSections({ onAuthChange }: { onAuthChange?: (session: { access_token: string; user: { id: string; email?: string } } | null, admin: boolean) => void }){
+export default function LandingSections({ onAuthChange, onRequestLoginDestination }: { onAuthChange?: (session: { access_token: string; user: { id: string; email?: string } } | null, admin: boolean) => void; onRequestLoginDestination?: (destination: "deposit" | "overview") => void }){
 
  const [authMode,setAuthMode]=useState<"login"|"signup">("login");
  const [chatOpen,setChatOpen]=useState(false);
@@ -68,14 +68,14 @@ export default function LandingSections({ onAuthChange }: { onAuthChange?: (sess
 
   <section className="account-access-section" id="account-access">
    <div className="account-access-image"><div className="access-image-overlay"/><div className="access-image-copy"><span>WELCOME TO 0KX</span><h2>Your account.<br/>Your market view.</h2><p>Sign in to continue or create an account to get started.</p></div></div>
-   <div className="account-access-panel"><AuthPanel key={authMode} initialMode={authMode} onAuthChange={onAuthChange}/><div className="human-check-note"><ShieldCheck size={17}/><span>Account sign-up is protected by Cloudflare Turnstile when its site key and server secret are configured in Vercel.</span></div></div>
+   <div className="account-access-panel"><AuthPanel key={authMode} initialMode={authMode} onAuthChange={onAuthChange}/></div>
   </section>
 
   <section className="stats-band" aria-label="0KX platform statistics"><div className="stats-intro"><span>0KX AT A GLANCE</span><h2>Built around your digital assets.</h2><p>Running time updates every second. Platform totals shown are the figures supplied for the 0KX reference design.</p></div><div className="stats-grid"><div className="running-days-stat"><RunningDaysCounter/><span>Running Days</span></div><div><b>4,743</b><span>Trading Accounts</span></div><div><b>$24,178,965.84</b><span>Total Invested</span></div><div><b>$909,620,315.22</b><span>Total Payouts</span></div></div></section>
 
   <section className="about-section" id="about-0kx"><div className="about-photo"><img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1400&q=85" alt="Abstract blockchain and digital network visual"/></div><div className="about-copy"><span className="section-overline">ABOUT 0KX</span><h2>A clearer way to access your digital asset account.</h2><p>0KX brings supported cryptocurrency deposit information, market charts and personal account tools together in one online platform.</p><p>Customers can review supported assets and networks, follow market information and contact customer support when they need assistance. Account balances and investment records should reflect verified account activity.</p><a className="text-link" href="#how-it-works">See how it works <ArrowRight size={16}/></a></div></section>
 
-  <section className="how-section" id="how-it-works"><div className="section-center"><span className="section-overline">GETTING STARTED</span><h2>Build your crypto portfolio</h2><p>Start with these simple account steps.</p></div><div className="steps-grid">{steps.map(s=><article className="step-card" key={s.number}><div className="step-image"><img src={s.image} alt={s.title}/><span>{s.number}</span></div><div className="step-card-copy"><div className="step-card-title"><s.icon size={22}/><h3>{s.title}</h3></div><p>{s.text}</p><a href={s.href} onClick={()=>setAuthMode(s.mode==="signup"?"signup":"login")}>Learn more <ArrowRight size={15}/></a></div></article>)}</div></section>
+  <section className="how-section" id="how-it-works"><div className="section-center"><span className="section-overline">GETTING STARTED</span><h2>Build your crypto portfolio</h2><p>Start with these simple account steps.</p></div><div className="steps-grid">{steps.map(s=><article className="step-card" key={s.number}><div className="step-image"><img src={s.image} alt={s.title}/><span>{s.number}</span></div><div className="step-card-copy"><div className="step-card-title"><s.icon size={22}/><h3>{s.title}</h3></div><p>{s.text}</p><a href={s.href} onClick={()=>{setAuthMode(s.mode==="signup"?"signup":"login");if(s.mode==="deposit"||s.mode==="review")onRequestLoginDestination?.(s.mode==="deposit"?"deposit":"overview");}}>Learn more <ArrowRight size={15}/></a></div></article>)}</div></section>
 
   <section className="benefits-section" id="services"><div className="section-center"><span className="section-overline">WHY 0KX</span><h2>Tools for your digital asset journey</h2><p>Clear information and useful account features, in one place.</p></div><div className="benefits-grid">{benefits.map(b=><article key={b.title}><b.icon size={30}/><h3>{b.title}</h3><p>{b.text}</p></article>)}</div></section>
 
