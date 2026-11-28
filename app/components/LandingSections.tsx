@@ -7,7 +7,7 @@ import LiveMarketBoard from "./LiveMarketBoard";
 const steps=[
  {title:"Create an account",text:"Register with your email and set up secure access to your personal 0KX account.",image:"https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=85",number:"01",icon:UserRoundPlus,href:"#account-access"},
  {title:"Make a deposit",text:"Choose a supported cryptocurrency and confirm the correct blockchain network before sending.",image:"https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=1200&q=85",number:"02",icon:ArrowDownToLine,href:"#account-access"},
- {title:"Review your account",text:"Follow your recorded deposits, account balance and investment activity after signing in.",image:"https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=85",number:"03",icon:WalletCards,href:"#account-dashboard"}
+ {title:"Review your account",text:"Follow your recorded deposits, account balance and investment activity after signing in.",image:"https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=85",number:"03",icon:WalletCards,href:"#account-access"}
 ];
 const benefits=[
  {title:"Digital asset access",text:"Explore supported cryptocurrency assets and networks through a single account.",icon:Globe2},
@@ -16,6 +16,7 @@ const benefits=[
  {title:"Market information",text:"Follow BTC, SOL, ETH and USDT market charts and price movements.",icon:ChartNoAxesCombined}
 ];
 export default function LandingSections({ onAuthChange }: { onAuthChange?: (session: { access_token: string; user: { id: string; email?: string } } | null, admin: boolean) => void }){
+ const [authMode,setAuthMode]=useState<"login"|"signup">("login");
  return <div className="landing-experience">
   <section className="landing-hero" id="home">
    <div className="hero-shade"/>
