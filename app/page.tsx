@@ -19,7 +19,9 @@ type AccountSession = { access_token: string; user: { id: string; email?: string
 
 export default function Home() {
   const [activeSession, setActiveSession] = useState<AccountSession | null>(null);
+  const [postLoginTarget, setPostLoginTarget] = useState<"deposit" | "overview" | null>(null);
   const handleAuthChange = useCallback((session: AccountSession | null) => setActiveSession(session), []);
+  useEffect(() => { if (activeSession && postLoginTarget) { document.getElementById(postLoginTarget)?.scrollIntoView({ behavior: "smooth", block: "start" }); setPostLoginTarget(null); } }, [activeSession, postLoginTarget]);
   const [assetId, setAssetId] = useState(DEPOSIT_ASSETS[0].id);
   const [amount, setAmount] = useState("");
   const [txHash, setTxHash] = useState("");
@@ -90,8 +92,8 @@ export default function Home() {
           <div className="top-actions">{activeSession && <><button aria-label="Help"><CircleHelp size={19}/></button><button aria-label="Notifications"><Bell size={19}/></button><div className="profile-avatar">U</div></>}</div>
         </header>
 
-        {!activeSession ? <LandingSections onAuthChange={handleAuthChange} /> : <div className="content dashboard-content" id="account-dashboard">
-          <div className="page-heading"><div><div className="overline">YOUR INVESTMENT SPACE</div><h1>Welcome to 0KX</h1><p>Manage your digital assets and investment activity.</p></div><div className="account-state"><i/> Account preview <ChevronDown size={15}/></div></div>
+        {!activeSession ? <LandingSections onAuthChange={handleAuthChange} onRequestLoginDestination={setPostLoginTarget} /> : <div className="content dashboard-content" id="account-dashboard">
+          <div className="page-heading" id="overview"><div><div className="overline">YOUR INVESTMENT SPACE</div><h1>Welcome to 0KX</h1><p>Manage your digital assets and investment activity.</p></div><div className="account-state"><i/> Account preview <ChevronDown size={15}/></div></div>
 
           <AuthPanel onAuthChange={handleAuthChange} />
           <div className="preview-alert"><ShieldCheck size={19}/><div><strong>Secure deposits</strong><p>Confirm the asset and network before sending. Deposits require blockchain confirmation and account verification.</p></div></div>
