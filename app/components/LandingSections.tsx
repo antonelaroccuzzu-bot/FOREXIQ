@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, ShieldCheck, Globe2, ChartNoAxesCombined, CircleDollarSign, Headphones, PlayCircle, Users, WalletCards, UserRoundPlus, LogIn, ArrowDownToLine } from "lucide-react";
 import AuthPanel from "./AuthPanel";
 import LiveMarketBoard from "./LiveMarketBoard";
@@ -15,7 +15,7 @@ const benefits=[
  {title:"Customer assistance",text:"Contact 0KX support through WhatsApp for help navigating the platform.",icon:Headphones},
  {title:"Market information",text:"Follow BTC, SOL, ETH and USDT market charts and price movements.",icon:ChartNoAxesCombined}
 ];
-export default function LandingSections({ onAuthChange }: { onAuthChange?: (session: { access_token: string; user: { id: string; email?: string } } | null, admin: boolean) => void }){
+function RunningDaysCounter(){\n const [elapsed,setElapsed]=useState(0);\n useEffect(()=>{const started=Date.now();const update=()=>setElapsed(Math.floor((Date.now()-started)/1000));update();const timer=window.setInterval(update,1000);return ()=>window.clearInterval(timer);},[]);\n const total=4008*86400+elapsed;\n const days=Math.floor(total/86400);\n const hours=String(Math.floor((total%86400)/3600)).padStart(2,"0");\n const minutes=String(Math.floor((total%3600)/60)).padStart(2,"0");\n const seconds=String(total%60).padStart(2,"0");\n return <><b>{days.toLocaleString("en-US")}</b><small className="running-clock">{hours}:{minutes}:{seconds}</small></>;\n}\n\nexport default function LandingSections({ onAuthChange }: { onAuthChange?: (session: { access_token: string; user: { id: string; email?: string } } | null, admin: boolean) => void }){
  const [authMode,setAuthMode]=useState<"login"|"signup">("login");
  return <div className="landing-experience">
   <section className="landing-hero" id="home">
@@ -35,7 +35,7 @@ export default function LandingSections({ onAuthChange }: { onAuthChange?: (sess
    <div className="account-access-panel"><AuthPanel key={authMode} initialMode={authMode} onAuthChange={onAuthChange}/><div className="human-check-note"><ShieldCheck size={17}/><span>Account sign-up is protected by Cloudflare Turnstile when its site key and server secret are configured in Vercel.</span></div></div>
   </section>
 
-  <section className="stats-band" aria-label="0KX platform statistics"><div className="stats-intro"><span>0KX AT A GLANCE</span><h2>Built around your digital assets.</h2><p>Verified platform statistics will appear here when the live reporting data is connected.</p></div><div className="stats-grid"><div><b>—</b><span>Running Days</span></div><div><b>—</b><span>Trading Accounts</span></div><div><b>—</b><span>Total Invested</span></div><div><b>—</b><span>Total Payouts</span></div></div></section>
+  <section className="stats-band" aria-label="0KX platform statistics"><div className="stats-intro"><span>0KX AT A GLANCE</span><h2>Built around your digital assets.</h2><p>Running time updates every second. Other platform totals will appear when verified reporting data is connected.</p></div><div className="stats-grid"><div className="running-days-stat"><RunningDaysCounter/><span>Running Days</span></div><div><b>—</b><span>Trading Accounts</span></div><div><b>—</b><span>Total Invested</span></div><div><b>—</b><span>Total Payouts</span></div></div></section>
 
   <section className="about-section" id="about-0kx"><div className="about-photo"><img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1400&q=85" alt="Abstract blockchain and digital network visual"/></div><div className="about-copy"><span className="section-overline">ABOUT 0KX</span><h2>A clearer way to access your digital asset account.</h2><p>0KX brings supported cryptocurrency deposit information, market charts and personal account tools together in one online platform.</p><p>Customers can review supported assets and networks, follow market information and contact customer support when they need assistance. Account balances and investment records should reflect verified account activity.</p><a className="text-link" href="#how-it-works">See how it works <ArrowRight size={16}/></a></div></section>
 
