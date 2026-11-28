@@ -37,17 +37,20 @@ export default function LandingSections({ onAuthChange }: { onAuthChange?: (sess
  const [chatOpen,setChatOpen]=useState(false);
  const [chatMode,setChatMode]=useState<"ai"|"admin">("ai");
  const [chatInput,setChatInput]=useState("");
- const [chatMessages,setChatMessages]=useState<{from:"user"|"assistant";text:string}[]>([{from:"assistant",text:"Hello! I’m the 0KX assistant. Ask me about creating an account, deposits, balances or getting help from our admin team."}]);
- function sendChat(){
-  const question=chatInput.trim(); if(!question)return;
-  setChatMessages(items=>[...items,{from:"user",text:question}]);setChatInput("");
-  const q=question.toLowerCase();
-  let answer="I can help with account access, supported deposits and general platform navigation. For a personal account or payment review, choose Chat with admin.";
-  if(q.includes("account")||q.includes("register")||q.includes("sign up")) answer="To create an account, open Create account, enter your email and password, complete the Cloudflare Turnstile check, and submit. You may need to confirm your email before signing in.";
-  else if(q.includes("deposit")||q.includes("wallet")) answer="Sign in, open Make a deposit, select the exact coin and network, then copy the displayed deposit address. Never send a coin on a different network. Keep your transaction hash for review.";
-  else if(q.includes("balance")||q.includes("investment")||q.includes("withdraw")) answer="Your personal balance and investment activity are shown inside your signed-in account when records have been verified. For a balance correction or withdrawal question, contact admin directly.";
-  else if(q.includes("human")||q.includes("admin")||q.includes("person")) answer="Choose Chat with admin to contact the support team on WhatsApp.";
-  window.setTimeout(()=>setChatMessages(items=>[...items,{from:"assistant",text:answer}]),250);
+ const [chatMessages,setChatMessages]=useState<{from:"user"|"assistant";text:string}[]>([{from:"assistant",text:"Hello! I’m the 0KX AI assistant. Ask me about creating an account, deposits, supported networks or using the platform."}]);
+ const [chatBusy,setChatBusy]=useState(false);
+ async function sendChat(){
+  const question=chatInput.trim();if(!question||chatBusy)return;
+  const next=[...chatMessages,{from:"user" as const,text:question}];
+  setChatMessages(next);setChatInput("");setChatBusy(true);
+  try{
+   const response=await fetch("/api/ai/support",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:next.map(m=>({role:m.from==="user"?"user":"assistant",content:m.text}))})});
+   const payload=await response.json();
+   if(!response.ok)throw new Error(payload.error||"The AI assistant is temporarily unavailable.");
+   setChatMessages(items=>[...items,{from:"assistant",text:payload.answer}]);
+  }catch(error){
+   setChatMessages(items=>[...items,{from:"assistant",text:error instanceof Error?error.message:"Unable to reach the AI assistant. Please try again."}]);
+  }finally{setChatBusy(false);}
  }
 
  return <div className="landing-experience">
@@ -91,7 +94,7 @@ export default function LandingSections({ onAuthChange }: { onAuthChange?: (sess
    {chatOpen&&<section className="support-window" aria-label="0KX customer chat">
     <header><div><b>{chatMode==="ai"?"0KX AI assistant":"0KX admin support"}</b><small>{chatMode==="ai"?"Quick answers, anytime":"Direct WhatsApp support"}</small></div><button type="button" onClick={()=>setChatOpen(false)} aria-label="Close chat"><X size={19}/></button></header>
     <div className="support-tabs"><button className={chatMode==="ai"?"active":""} onClick={()=>setChatMode("ai")}><Bot size={15}/> AI assistant</button><button className={chatMode==="admin"?"active":""} onClick={()=>setChatMode("admin")}><Headphones size={15}/> Chat with admin</button></div>
-    {chatMode==="ai"?<><div className="support-messages">{chatMessages.map((m,i)=><div key={i} className={"support-message "+m.from}>{m.text}</div>)}</div><form className="support-compose" onSubmit={e=>{e.preventDefault();sendChat();}}><input value={chatInput} onChange={e=>setChatInput(e.target.value)} placeholder="Type your question..." aria-label="Type your question"/><button type="submit" aria-label="Send message"><Send size={17}/></button></form></>:<div className="support-admin"><Headphones size={30}/><b>Talk to the 0KX admin team</b><p>Continue to WhatsApp to send a message directly to customer support.</p><a href="https://wa.me/2348108521685?text=Hello%200KX%20customer%20support" target="_blank" rel="noopener noreferrer">Open WhatsApp chat <ArrowRight size={16}/></a></div>}
+    {chatMode==="ai"?<><div className="support-messages">{chatMessages.map((m,i)=><div key={i} className={"support-message "+m.from}>{m.text}</div>)}{chatBusy&&<div className="support-message assistant">Thinking…</div>}</div><form className="support-compose" onSubmit={e=>{e.preventDefault();void sendChat();}}><input value={chatInput} onChange={e=>setChatInput(e.target.value)} placeholder="Type your question..." aria-label="Type your question" disabled={chatBusy}/><button type="submit" aria-label="Send message" disabled={chatBusy||!chatInput.trim()}><Send size={17}/></button></form></>:<div className="support-admin"><Headphones size={30}/><b>Talk to the 0KX admin team</b><p>Continue to WhatsApp to send a message directly to customer support.</p><a href="https://wa.me/2348108521685?text=Hello%200KX%20customer%20support" target="_blank" rel="noopener noreferrer">Open WhatsApp chat <ArrowRight size={16}/></a></div>}
    </section>}
    <button className="support-launcher" type="button" onClick={()=>setChatOpen(v=>!v)} aria-label={chatOpen?"Close customer chat":"Open customer chat"}>{chatOpen?<X size={25}/>:<MessageCircle size={26}/>}<i/></button>
   </div>
