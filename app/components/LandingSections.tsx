@@ -15,7 +15,23 @@ const benefits=[
  {title:"Customer assistance",text:"Contact 0KX support through WhatsApp for help navigating the platform.",icon:Headphones},
  {title:"Market information",text:"Follow BTC, SOL, ETH and USDT market charts and price movements.",icon:ChartNoAxesCombined}
 ];
-function RunningDaysCounter(){\n const [elapsed,setElapsed]=useState(0);\n useEffect(()=>{const started=Date.now();const update=()=>setElapsed(Math.floor((Date.now()-started)/1000));update();const timer=window.setInterval(update,1000);return ()=>window.clearInterval(timer);},[]);\n const total=4008*86400+elapsed;\n const days=Math.floor(total/86400);\n const hours=String(Math.floor((total%86400)/3600)).padStart(2,"0");\n const minutes=String(Math.floor((total%3600)/60)).padStart(2,"0");\n const seconds=String(total%60).padStart(2,"0");\n return <><b>{days.toLocaleString("en-US")}</b><small className="running-clock">{hours}:{minutes}:{seconds}</small></>;\n}\n\nexport default function LandingSections({ onAuthChange }: { onAuthChange?: (session: { access_token: string; user: { id: string; email?: string } } | null, admin: boolean) => void }){
+function RunningDaysCounter(){
+ const [elapsed,setElapsed]=useState(0);
+ useEffect(()=>{
+  const start=Date.UTC(2026,10,28)-4008*86400000;
+  const update=()=>setElapsed(Math.max(0,Math.floor((Date.now()-start)/1000)));
+  update();
+  const timer=window.setInterval(update,1000);
+  return ()=>window.clearInterval(timer);
+ },[]);
+ const days=Math.floor(elapsed/86400);
+ const hours=String(Math.floor((elapsed%86400)/3600)).padStart(2,"0");
+ const minutes=String(Math.floor((elapsed%3600)/60)).padStart(2,"0");
+ const seconds=String(elapsed%60).padStart(2,"0");
+ return <><b>{days.toLocaleString("en-US")}</b><small className="running-clock">{hours}:{minutes}:{seconds}</small></>;
+}
+
+export default function LandingSections({ onAuthChange }: { onAuthChange?: (session: { access_token: string; user: { id: string; email?: string } } | null, admin: boolean) => void }){
  const [authMode,setAuthMode]=useState<"login"|"signup">("login");
  return <div className="landing-experience">
   <section className="landing-hero" id="home">
