@@ -157,3 +157,5 @@ body{background:#06172a}
  .benefits-grid{grid-template-columns:1fr 1fr;gap:9px}.benefits-grid article{padding:18px 14px;min-height:170px}.benefits-grid h3{font-size:14px}.benefits-grid p{font-size:11px}
  .service-grid{grid-template-columns:1fr}.video-section{grid-template-columns:1fr;padding:56px 17px;gap:22px}.team-section{padding:52px 17px}.global-section{padding:55px 17px}.contact-section{padding:38px 17px}.landing-footer{padding:27px 17px}
 }
+/* Cloudflare Turnstile registration widget */
+.turnstile-box{margin-top:16px;padding:12px;background:#f5f7f8;border:1px solid #dce1e5;overflow:hidden}.turnstile-box>div{min-height:65px}.turnstile-box small{display:block;color:#8a6412;font-size:11px;line-height:1.5;margin-top:6px}
