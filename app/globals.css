@@ -159,3 +159,26 @@ body{background:#06172a}
 }
 /* Cloudflare Turnstile registration widget */
 .turnstile-box{margin-top:16px;padding:12px;background:#f5f7f8;border:1px solid #dce1e5;overflow:hidden}.turnstile-box>div{min-height:65px}.turnstile-box small{display:block;color:#8a6412;font-size:11px;line-height:1.5;margin-top:6px}
+
+/* Floating 0KX live support chat */
+.floating-support{position:fixed;right:22px;bottom:22px;z-index:80;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.support-launcher{width:62px;height:62px;border:0;border-radius:50%;background:#e0bd29;color:#10263b;box-shadow:0 8px 28px #0005;display:grid;place-items:center;position:relative}
+.support-launcher i{position:absolute;width:12px;height:12px;border-radius:50%;background:#34c879;border:2px solid #fff;right:3px;bottom:4px}
+.support-window{width:min(365px,calc(100vw - 28px));height:min(510px,calc(100vh - 125px));background:#fff;color:#202a34;border-radius:12px;box-shadow:0 18px 60px #0005;overflow:hidden;display:flex;flex-direction:column;border:1px solid #dce1e5}
+.support-window>header{background:#0d1b2b;color:#fff;padding:17px 18px;display:flex;align-items:center;justify-content:space-between}
+.support-window>header b,.support-window>header small{display:block}.support-window>header b{font:700 15px Manrope}.support-window>header small{font-size:11px;color:#b7c3cf;margin-top:4px}
+.support-window>header button{background:transparent;color:#fff;border:0;padding:5px}
+.support-tabs{display:grid;grid-template-columns:1fr 1fr;background:#f3f5f6;border-bottom:1px solid #e1e5e8}
+.support-tabs button{border:0;background:transparent;color:#66717c;padding:13px 5px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:11px;font-weight:700}
+.support-tabs button.active{color:#172c41;border-bottom:3px solid #d9b82d;background:#fff}
+.support-messages{padding:15px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;flex:1;background:#f7f8f9}
+.support-message{max-width:88%;padding:11px 13px;border-radius:12px;font-size:12px;line-height:1.6}
+.support-message.assistant{align-self:flex-start;background:#fff;border:1px solid #e5e8eb;color:#34414d;border-bottom-left-radius:3px}
+.support-message.user{align-self:flex-end;background:#e9d36c;color:#182b3d;border-bottom-right-radius:3px}
+.support-compose{display:flex;gap:8px;padding:12px;border-top:1px solid #e4e7e9;background:#fff}
+.support-compose input{flex:1;min-width:0;border:1px solid #d8dde1;border-radius:22px;padding:11px 14px;font-size:12px;color:#202a34;outline:none}
+.support-compose button{width:40px;height:40px;border:0;border-radius:50%;background:#dfbd2e;color:#14283c;display:grid;place-items:center}
+.support-admin{padding:30px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;flex:1;justify-content:center}
+.support-admin>svg{color:#b99a22}.support-admin b{font:700 16px Manrope}.support-admin p{font-size:12px;line-height:1.7;color:#6e7881;margin:0}
+.support-admin a{display:flex;align-items:center;gap:8px;background:#dfbd2e;color:#172a3e;padding:13px 17px;border-radius:4px;font-size:12px;font-weight:800;margin-top:8px}
+@media(max-width:650px){.floating-support{right:15px;bottom:18px}.support-launcher{width:58px;height:58px}.support-window{height:min(490px,calc(100dvh - 105px))}}
