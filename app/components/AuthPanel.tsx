@@ -34,6 +34,13 @@ export default function AuthPanel({ onAuthChange, initialMode = "login" }: { onA
     if(!email.trim()||!password){setMessage("Enter your email and password.");return;}
     setBusy(true);setMessage("");
     try{
+      if(mode==="signup"){
+        if(!TURNSTILE_SITE_KEY) throw new Error("Bot protection is not configured. Add the Cloudflare Turnstile site key and secret in Vercel.");
+        if(!captchaToken) throw new Error("Complete the bot verification before creating your account.");
+        const verification=await fetch("/api/verify-captcha",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:captchaToken})});
+        const verified=await verification.json();
+        if(!verification.ok||!verified.success) throw new Error("Bot verification failed. Please try again.");
+      }
       const endpoint=mode==="login"?"/auth/v1/token?grant_type=password":"/auth/v1/signup";
       const r=await fetch(URL+endpoint,{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},body:JSON.stringify({email:email.trim(),password})});
       const d=await r.json();
