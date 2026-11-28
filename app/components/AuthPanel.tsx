@@ -6,7 +6,7 @@ type Session = { access_token: string; user: { id: string; email?: string } };
 const URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
-declare global { interface Window { turnstile?: { render: (el: HTMLElement, options: { sitekey: string; callback: (token: string) => void; "expired-callback": () => void; "error-callback": () => void }) => string; remove: (id: string) => void } } }
+declare global { interface Window { turnstile?: { render: (el: HTMLElement, options: { sitekey: string; callback: (token: string) => void; "expired-callback": () => void; "error-callback": (errorCode?: string) => void }) => string; remove: (id: string) => void } } }
 
 export default function AuthPanel({ onAuthChange, initialMode = "login" }: { onAuthChange?: (session: Session | null, admin: boolean) => void; initialMode?: "login" | "signup" }) {
   const [email,setEmail]=useState(""); const [password,setPassword]=useState("");
@@ -28,10 +28,10 @@ export default function AuthPanel({ onAuthChange, initialMode = "login" }: { onA
     const render=()=>{
       if(cancelled||!window.turnstile||!captchaHost.current||captchaWidget.current)return;
       try{
-        captchaWidget.current=window.turnstile.render(captchaHost.current,{sitekey:TURNSTILE_SITE_KEY,callback:(token)=>{setCaptchaToken(token);setCaptchaError("");},"expired-callback":()=>{setCaptchaToken("");setCaptchaError("Verification expired. Please verify again.");},"error-callback":()=>{setCaptchaToken("");setCaptchaError("Cloudflare could not load verification. Check the Turnstile hostname and site key.");}});
+        captchaWidget.current=window.turnstile.render(captchaHost.current,{sitekey:TURNSTILE_SITE_KEY,callback:(token)=>{setCaptchaToken(token);setCaptchaError("");},"expired-callback":()=>{setCaptchaToken("");setCaptchaError("Verification expired. Please verify again.");},"error-callback":(errorCode)=>{setCaptchaToken("");setCaptchaError("Cloudflare Turnstile error "+(errorCode||"unknown")+". Check that this exact website hostname is allowed in the widget and that the site key belongs to this widget.");}});
       }catch{setCaptchaError("Could not display Cloudflare verification. Check that the site key belongs to this website hostname.");}
     };
-    const failed=()=>setCaptchaError("Cloudflare Turnstile could not load. Check your connection and allowed hostname.");
+    const failed=()=>setCaptchaError("Cloudflare Turnstile script could not load. Check your network/content blocker and allow challenges.cloudflare.com.");
     if(window.turnstile){render();}
     else{
       if(!script){script=document.createElement("script");script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";script.async=true;script.defer=true;script.dataset.turnstile="true";document.head.appendChild(script);}
