@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { ArrowRight, ShieldCheck, Globe2, ChartNoAxesCombined, CircleDollarSign, Headphones, PlayCircle, Users, WalletCards, UserRoundPlus, LogIn, ArrowDownToLine } from "lucide-react";
+import { ArrowRight, ShieldCheck, Globe2, ChartNoAxesCombined, CircleDollarSign, Headphones, PlayCircle, Users, WalletCards, UserRoundPlus, LogIn, ArrowDownToLine, MessageCircle, Send, Bot, X } from "lucide-react";
 import AuthPanel from "./AuthPanel";
 import LiveMarketBoard from "./LiveMarketBoard";
 
@@ -32,7 +32,24 @@ function RunningDaysCounter(){
 }
 
 export default function LandingSections({ onAuthChange }: { onAuthChange?: (session: { access_token: string; user: { id: string; email?: string } } | null, admin: boolean) => void }){
+
  const [authMode,setAuthMode]=useState<"login"|"signup">("login");
+ const [chatOpen,setChatOpen]=useState(false);
+ const [chatMode,setChatMode]=useState<"ai"|"admin">("ai");
+ const [chatInput,setChatInput]=useState("");
+ const [chatMessages,setChatMessages]=useState<{from:"user"|"assistant";text:string}[]>([{from:"assistant",text:"Hello! I’m the 0KX assistant. Ask me about creating an account, deposits, balances or getting help from our admin team."}]);
+ function sendChat(){
+  const question=chatInput.trim(); if(!question)return;
+  setChatMessages(items=>[...items,{from:"user",text:question}]);setChatInput("");
+  const q=question.toLowerCase();
+  let answer="I can help with account access, supported deposits and general platform navigation. For a personal account or payment review, choose Chat with admin.";
+  if(q.includes("account")||q.includes("register")||q.includes("sign up")) answer="To create an account, open Create account, enter your email and password, complete the Cloudflare Turnstile check, and submit. You may need to confirm your email before signing in.";
+  else if(q.includes("deposit")||q.includes("wallet")) answer="Sign in, open Make a deposit, select the exact coin and network, then copy the displayed deposit address. Never send a coin on a different network. Keep your transaction hash for review.";
+  else if(q.includes("balance")||q.includes("investment")||q.includes("withdraw")) answer="Your personal balance and investment activity are shown inside your signed-in account when records have been verified. For a balance correction or withdrawal question, contact admin directly.";
+  else if(q.includes("human")||q.includes("admin")||q.includes("person")) answer="Choose Chat with admin to contact the support team on WhatsApp.";
+  window.setTimeout(()=>setChatMessages(items=>[...items,{from:"assistant",text:answer}]),250);
+ }
+
  return <div className="landing-experience">
   <section className="landing-hero" id="home">
    <div className="hero-shade"/>
@@ -69,7 +86,15 @@ export default function LandingSections({ onAuthChange }: { onAuthChange?: (sess
 
   <section className="global-section" id="global"><div className="global-photo"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85" alt="Modern office buildings"/></div><div className="global-copy"><span className="section-overline">ONLINE CUSTOMER ACCESS</span><h2>Access your account online.</h2><p>0KX customer support is available through WhatsApp. An office address will only be published when a real 0KX business location has been confirmed.</p><div className="global-facts"><div><Globe2/><span>Online platform</span></div><div><Headphones/><span>Customer assistance</span></div></div></div></section>
 
-  <section className="contact-section" id="contact"><div><span className="section-overline">CUSTOMER SERVICE</span><h2>We're here to help.</h2><p>Contact 0KX support on WhatsApp for assistance with the website and your account.</p></div><a href="https://wa.me/2348108521685?text=Hello%200KX%20customer%20support" target="_blank" rel="noopener noreferrer" className="contact-whatsapp"><Headphones size={19}/> WhatsApp customer service <ArrowRight size={17}/></a></section>
+  <section className="contact-section" id="contact"><div><span className="section-overline">CUSTOMER SERVICE</span><h2>We're here to help.</h2><p>Ask the 0KX assistant for quick guidance or contact the admin team on WhatsApp for account-specific help.</p></div><a href="https://wa.me/2348108521685?text=Hello%200KX%20customer%20support" target="_blank" rel="noopener noreferrer" className="contact-whatsapp"><Headphones size={19}/> WhatsApp customer service <ArrowRight size={17}/></a></section>
+  <div className="floating-support">
+   {chatOpen&&<section className="support-window" aria-label="0KX customer chat">
+    <header><div><b>{chatMode==="ai"?"0KX AI assistant":"0KX admin support"}</b><small>{chatMode==="ai"?"Quick answers, anytime":"Direct WhatsApp support"}</small></div><button type="button" onClick={()=>setChatOpen(false)} aria-label="Close chat"><X size={19}/></button></header>
+    <div className="support-tabs"><button className={chatMode==="ai"?"active":""} onClick={()=>setChatMode("ai")}><Bot size={15}/> AI assistant</button><button className={chatMode==="admin"?"active":""} onClick={()=>setChatMode("admin")}><Headphones size={15}/> Chat with admin</button></div>
+    {chatMode==="ai"?<><div className="support-messages">{chatMessages.map((m,i)=><div key={i} className={"support-message "+m.from}>{m.text}</div>)}</div><form className="support-compose" onSubmit={e=>{e.preventDefault();sendChat();}}><input value={chatInput} onChange={e=>setChatInput(e.target.value)} placeholder="Type your question..." aria-label="Type your question"/><button type="submit" aria-label="Send message"><Send size={17}/></button></form></>:<div className="support-admin"><Headphones size={30}/><b>Talk to the 0KX admin team</b><p>Continue to WhatsApp to send a message directly to customer support.</p><a href="https://wa.me/2348108521685?text=Hello%200KX%20customer%20support" target="_blank" rel="noopener noreferrer">Open WhatsApp chat <ArrowRight size={16}/></a></div>}
+   </section>}
+   <button className="support-launcher" type="button" onClick={()=>setChatOpen(v=>!v)} aria-label={chatOpen?"Close customer chat":"Open customer chat"}>{chatOpen?<X size={25}/>:<MessageCircle size={26}/>}<i/></button>
+  </div>
   <footer className="landing-footer"><a href="#home" className="footer-brand">0KX</a><p>0KX is a separate platform and is not affiliated with or endorsed by OKX exchange. Cryptocurrency assets are volatile and losses are possible.</p><div><a href="#about-0kx">About</a><a href="#how-it-works">How it works</a><a href="#markets">Markets</a><a href="#contact">Contact</a></div><span>© 2026 0KX. All rights reserved.</span></footer>
  </div>;
 }
