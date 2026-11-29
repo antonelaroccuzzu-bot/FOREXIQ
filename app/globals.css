@@ -256,3 +256,41 @@ body{background:#06172a}
 .support-launcher{background:#c8a45a;color:#10221b}
 .landing-footer{background:#071b17;color:#c4cec7}
 @media(max-width:600px){.lion-king-mark{width:72px;height:66px}}
+
+
+/* OKX company profile and clickable location directory */
+.okx-reference-section{background:#f4f1e9;color:#202b25;padding:82px max(20px,calc((100% - 1224px)/2))}
+.okx-profile-heading{text-align:center;max-width:900px;margin:0 auto 36px}
+.okx-profile-heading h2{font:800 clamp(28px,4vw,44px)/1.15 Manrope;margin:14px 0;color:#172c24}
+.okx-profile-heading>p{font-size:14px;line-height:1.8;color:#56645c}
+.okx-profile-heading a,.okx-company-facts a{color:#876727;text-decoration:underline}
+.okx-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.okx-profile-grid>article,.okx-company-facts{background:#fff;border:1px solid #e1ddd2;padding:25px;box-shadow:0 8px 25px #14251b0b}
+.okx-profile-grid h3,.okx-company-facts h3{font:800 21px Manrope;color:#17352a;margin:0 0 16px}
+.okx-profile-grid h4,.okx-company-facts h4{font:700 14px Manrope;color:#785c24;margin:17px 0 6px}
+.okx-profile-grid p,.okx-profile-grid li,.okx-company-facts li{font-size:13px;line-height:1.75;color:#59655e}
+.okx-profile-grid ul,.okx-company-facts ul{padding-left:20px;margin:8px 0}
+.okx-executives>div{padding:12px 0;border-top:1px solid #ece9e1}
+.okx-executives>div h4{margin:0 0 3px}
+.okx-executives>div>b{font-size:12px;color:#263d32}
+.okx-executives>div ul{margin:7px 0 0}
+.okx-facts-table{display:grid;grid-template-columns:1fr 1fr;border:1px solid #e8e5de}
+.okx-facts-table>div{display:flex;justify-content:space-between;gap:14px;padding:12px;border-bottom:1px solid #e8e5de;font-size:12px}
+.okx-facts-table>div:nth-child(odd){border-right:1px solid #e8e5de}
+.okx-facts-table b{color:#35483d}.okx-facts-table span{color:#67736c;text-align:right}
+.okx-location-heading{text-align:center;margin:58px 0 25px}
+.okx-location-heading h3{font:800 27px Manrope;color:#17352a;margin:12px 0 7px}
+.okx-location-heading p{font-size:13px;color:#68736c}
+.okx-location-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.okx-location-card{background:#fff;border:1px solid #dedbd2;display:grid;grid-template-columns:.9fr 1.1fr;min-height:235px;box-shadow:0 8px 25px #14251b10;transition:transform .2s,box-shadow .2s}
+.okx-location-card:hover{transform:translateY(-3px);box-shadow:0 15px 35px #14251b20}
+.okx-location-card img{width:100%;height:100%;min-height:235px;object-fit:cover}
+.okx-location-card>div{padding:20px 17px;align-self:center}
+.okx-location-card span{font-size:9px;font-weight:800;letter-spacing:1.4px;color:#987735}
+.okx-location-card h4{font:800 18px Manrope;color:#18372b;margin:10px 0}
+.okx-location-card p{font-size:12px;line-height:1.7;color:#647168}
+.okx-location-card b{font-size:11px;color:#876727}
+.okx-google-map{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.okx-google-map iframe{width:100%;height:340px;border:1px solid #d8d5cc;background:#e9e6dd}
+.okx-profile-note{text-align:center;color:#6b756f;font-size:11px;line-height:1.7;margin:28px auto 0;max-width:850px}
+@media(max-width:760px){.okx-reference-section{padding:58px 16px}.okx-profile-grid,.okx-location-cards,.okx-google-map{grid-template-columns:1fr}.okx-profile-grid>article,.okx-company-facts{padding:19px}.okx-location-card{grid-template-columns:1fr}.okx-location-card img{height:190px;min-height:190px}.okx-google-map iframe{height:290px}.okx-facts-table{grid-template-columns:1fr}.okx-facts-table>div:nth-child(odd){border-right:0}.okx-facts-table>div{align-items:flex-start}.okx-facts-table span{max-width:58%}}
