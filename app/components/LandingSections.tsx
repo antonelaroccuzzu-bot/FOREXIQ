@@ -54,6 +54,21 @@ export default function LandingSections({ onAuthChange, onRequestLoginDestinatio
  }
 
  return <div className="landing-experience">
+  <header className="brand-header" id="home">
+   <a className="brand-header-logo" href="#home" aria-label="0KX home">
+    <svg className="cat-king-mark" viewBox="0 0 96 82" role="img" aria-label="Cat king emblem">
+     <path d="M12 30 7 5 30 19Q48 10 66 19L89 5 84 33Q92 47 82 62 69 78 48 78 25 78 13 62 3 47 12 30Z" fill="#171717" stroke="#e9b72c" strokeWidth="3"/>
+     <path d="m28 20 7-13 8 15m17-2 8-13 7 13" fill="#e9b72c" stroke="#e9b72c" strokeWidth="2"/>
+     <path d="m32 43 10 3m22-3-10 3" stroke="#f7d56b" strokeWidth="4" strokeLinecap="round"/>
+     <path d="M48 49 43 55 48 58 53 55Z" fill="#e9b72c"/>
+     <path d="M48 58q-8 9-16 0m16 0q8 9 16 0" fill="none" stroke="#e9b72c" strokeWidth="2.5" strokeLinecap="round"/>
+     <path d="M23 53 7 49m17 12L8 63m65-10 16-4m-17 16 16-2" stroke="#d8d8d8" strokeWidth="1.5" strokeLinecap="round"/>
+     <path d="m30 17 8-13 10 12L58 4l9 13-7 8H37Z" fill="#e9b72c" stroke="#171717" strokeWidth="2"/>
+     <circle cx="48" cy="13" r="3" fill="#fff0b4"/>
+    </svg>
+    <span className="brand-header-plaque">0KX</span>
+   </a>
+  </header>
   <section className="landing-hero" id="home">
    <div className="hero-shade"/>
    <div className="hero-inner">
