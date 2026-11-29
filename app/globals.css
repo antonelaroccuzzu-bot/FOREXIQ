@@ -214,3 +214,45 @@ body{background:#06172a}
 .cat-king-mark{width:82px;height:72px;flex:0 0 auto;filter:drop-shadow(0 3px 8px #d49b1740)}
 .brand-header-plaque{display:inline-flex;align-items:center;justify-content:center;min-width:154px;min-height:67px;padding:7px 18px;background:#f0ad12;color:#090909;border:2px solid #f7c64b;border-radius:3px;font:900 42px/1 Manrope,sans-serif;letter-spacing:1px;box-shadow:0 4px 16px #0008}
 @media(max-width:600px){.brand-header{height:108px;padding:10px 16px}.cat-king-mark{width:72px;height:66px}.brand-header-plaque{min-width:136px;min-height:60px;font-size:37px}}
+
+
+/* 0KX royal lion palette: deep forest, warm ivory and champagne gold */
+:root{--okx-green:#c8a45a;--gold:#e4c77e}
+.landing-experience{background:#f4f1e9;color:#202b25}
+.brand-header{background:#071b17;border-bottom:1px solid #b99650}
+.brand-header-plaque{background:#c8a45a;color:#101914;border-color:#ead49b;box-shadow:0 4px 18px #0008}
+.lion-king-mark{width:82px;height:72px;flex:0 0 auto;filter:drop-shadow(0 3px 9px #c8a45a55)}
+.landing-hero{background-image:linear-gradient(90deg,rgba(5,25,21,.97) 0%,rgba(8,38,31,.90) 52%,rgba(8,34,29,.68) 100%),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=90");background-color:#08251f}
+.hero-shade{background:linear-gradient(0deg,#071b17 0%,transparent 25%,transparent 75%,rgba(2,12,10,.3))}
+.hero-copy h1{color:#f7f3e9}
+.hero-copy h1 em{color:#e4bd70}
+.hero-copy>p{color:#e4e8df}
+.hero-eyebrow,.section-overline{color:#e4c77e}
+.hero-eyebrow i{background:#e4c77e;box-shadow:0 0 12px #e4c77e}
+.hero-primary{background:#c8a45a;color:#101914}
+.hero-secondary{border-color:#d9c79c;color:#f7f3e9;background:rgba(5,25,21,.58)}
+.hero-trust{color:#d9e1d9}.hero-trust svg{color:#e4c77e}
+.hero-art-card{background:linear-gradient(145deg,#071b17f5,#123b30e8);border-color:#c8a45a}
+.hero-art-top,.hero-art-bottom{color:#e4c77e}
+.hero-art-chart svg polyline:first-child{stroke:#d7b568}
+.hero-bottomline{background:#061712;color:#c5d0c8;border-color:#c8a45a44}
+.stats-band{background:#0b2922}
+.stats-grid span{color:#e4c77e}
+.about-section,.how-section,.video-section{background:#f4f1e9}
+.benefits-section,.plans-section{background:#e9e5da}
+.benefits-grid article{border-top-color:#c8a45a}
+.benefits-grid svg,.step-card-title svg,.service-grid>a>b,.service-grid>a>svg{color:#9a7838}
+.step-image>span{background:#c8a45a;color:#111b16}
+.step-card-cta{color:#896a32}
+.market-embed-section{background:#0b2922}
+.market-embed-section>.market-section{background:#071b17;border-color:#49685b}
+.market-embed-section .market-tab{background:#071b17;border-color:#49685b}
+.market-embed-section .market-tab.selected{border-color:#d0ae67;background:#173c30}
+.account-access-panel{background:#f4f1e9}
+.account-access-panel .auth-submit{background:#c8a45a;color:#111b16}
+.team-visual{background:#123b30;color:#e4c77e}
+.support-window>header{background:#0b2922}
+.support-tabs button.active{color:#12251e;border-bottom-color:#c8a45a}
+.support-launcher{background:#c8a45a;color:#10221b}
+.landing-footer{background:#071b17;color:#c4cec7}
+@media(max-width:600px){.lion-king-mark{width:72px;height:66px}}
