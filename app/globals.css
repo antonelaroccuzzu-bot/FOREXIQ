@@ -222,7 +222,7 @@ body{background:#06172a}
 .brand-header{background:#071b17;border-bottom:1px solid #b99650}
 .brand-header-plaque{background:#c8a45a;color:#101914;border-color:#ead49b;box-shadow:0 4px 18px #0008}
 .lion-king-mark{width:82px;height:72px;flex:0 0 auto;filter:drop-shadow(0 3px 9px #c8a45a55)}
-.king-cobra-mark{display:block;width:82px;height:72px;flex:0 0 auto;filter:drop-shadow(0 3px 10px #c8a45a88)}
+.king-cobra-mark{display:block;width:82px;height:72px;flex:0 0 auto;object-fit:cover;object-position:center 24%;border-radius:12px;filter:drop-shadow(0 3px 10px #c8a45a88)}
 .landing-hero{background-image:linear-gradient(90deg,rgba(5,25,21,.97) 0%,rgba(8,38,31,.90) 52%,rgba(8,34,29,.68) 100%),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=90");background-color:#08251f}
 .hero-shade{background:linear-gradient(0deg,#071b17 0%,transparent 25%,transparent 75%,rgba(2,12,10,.3))}
 .hero-copy h1{color:#f7f3e9}
