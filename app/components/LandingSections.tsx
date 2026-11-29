@@ -56,15 +56,17 @@ export default function LandingSections({ onAuthChange, onRequestLoginDestinatio
  return <div className="landing-experience">
   <header className="brand-header" id="home">
    <a className="brand-header-logo" href="#home" aria-label="0KX home">
-    <svg className="king-cobra-mark" viewBox="0 0 100 88" role="img" aria-label="King cobra emblem">
-     <path d="M50 5C31 5 17 17 13 35c-3 15 4 28 17 34l-2 13 13-7 9 8 9-8 13 7-2-13c13-6 20-19 17-34C83 17 69 5 50 5Z" fill="#c69b48" stroke="#f0d9a0" strokeWidth="2.5"/>
-     <path d="M50 13C35 13 25 24 24 39c-1 12 6 21 17 27l9 8 9-8c11-6 18-15 17-27C75 24 65 13 50 13Z" fill="#18251f" stroke="#f6e4bb" strokeWidth="2"/>
-     <path d="M25 29C12 25 8 16 10 9c12 2 20 9 23 20m42 0c3-11 11-18 23-20 2 7-2 16-15 20" fill="none" stroke="#f0d9a0" strokeWidth="4" strokeLinecap="round"/>
-     <path d="M34 39q7-6 13 0m6 0q6-6 13 0" fill="none" stroke="#f0d9a0" strokeWidth="3.2" strokeLinecap="round"/>
-     <circle cx="41" cy="40" r="2.3" fill="#e7bd3e"/><circle cx="59" cy="40" r="2.3" fill="#e7bd3e"/>
-     <path d="m50 44-7 8 7 5 7-5Z" fill="#c69b48"/>
-     <path d="M39 60q11 7 22 0" fill="none" stroke="#f0d9a0" strokeWidth="2.8" strokeLinecap="round"/>
-     <path d="M50 57v12m0 0-5 7m5-7 5 7" fill="none" stroke="#e7bd3e" strokeWidth="2.4" strokeLinecap="round"/>
+    <svg className="king-cobra-mark" viewBox="0 0 120 110" role="img" aria-label="King cobra snake with raised hood">
+     <path d="M60 106C42 106 25 98 22 84c-2-10 5-17 15-17 9 0 14 6 23 6 8 0 15-5 15-13 0-7-5-11-12-12-8-1-15-5-19-12-7-11-5-26 3-34 6-6 17-8 26-4 12 5 17 18 15 31-2 10-9 17-17 21" fill="none" stroke="#c69b48" strokeWidth="9" strokeLinecap="round"/>
+     <path d="M60 8C43 8 29 20 27 37c-2 15 5 27 18 33-2-11 3-22 15-22s17 11 15 22c13-6 20-18 18-33C91 20 77 8 60 8Z" fill="#c69b48" stroke="#f4d98d" strokeWidth="3"/>
+     <path d="M60 15C47 15 37 24 36 37c-1 10 3 18 10 24 1-9 6-16 14-16s13 7 14 16c7-6 11-14 10-24-1-13-11-22-24-22Z" fill="#18251f" stroke="#f6e4bb" strokeWidth="1.8"/>
+     <path d="M45 31q7-6 14 0m2 0q7-6 14 0" fill="none" stroke="#f6e4bb" strokeWidth="2.6" strokeLinecap="round"/>
+     <ellipse cx="52" cy="33" rx="2.4" ry="3.3" fill="#f3c64e"/><ellipse cx="68" cy="33" rx="2.4" ry="3.3" fill="#f3c64e"/>
+     <path d="M56 42 60 46 64 42" fill="none" stroke="#f6e4bb" strokeWidth="2" strokeLinecap="round"/>
+     <path d="M60 47v9m0 0-5 7m5-7 5 7" fill="none" stroke="#f3c64e" strokeWidth="2.4" strokeLinecap="round"/>
+     <path d="M30 38q-8-5-10-14m70 14q8-5 10-14" fill="none" stroke="#f6e4bb" strokeWidth="2" strokeLinecap="round"/>
+     <path d="M39 73q-9 5-7 14m49-14q9 5 7 14M34 91q10 10 26 10m26-10q-10 10-26 10" fill="none" stroke="#f4d98d" strokeWidth="2.4" strokeLinecap="round"/>
+     <path d="M39 20l-5 9m19-14-1 9m25-4 5 9M37 82l8 2m30-2 8 2" stroke="#f6e4bb" strokeWidth="1.5" strokeLinecap="round" opacity=".85"/>
     </svg>
     <span className="brand-header-plaque">0KX</span>
    </a>
