@@ -56,17 +56,24 @@ export default function LandingSections({ onAuthChange, onRequestLoginDestinatio
  return <div className="landing-experience">
   <header className="brand-header" id="home">
    <a className="brand-header-logo" href="#home" aria-label="0KX home">
-    <svg className="king-cobra-mark" viewBox="0 0 120 110" role="img" aria-label="King cobra snake with raised hood">
-     <path d="M60 106C42 106 25 98 22 84c-2-10 5-17 15-17 9 0 14 6 23 6 8 0 15-5 15-13 0-7-5-11-12-12-8-1-15-5-19-12-7-11-5-26 3-34 6-6 17-8 26-4 12 5 17 18 15 31-2 10-9 17-17 21" fill="none" stroke="#c69b48" strokeWidth="9" strokeLinecap="round"/>
-     <path d="M60 8C43 8 29 20 27 37c-2 15 5 27 18 33-2-11 3-22 15-22s17 11 15 22c13-6 20-18 18-33C91 20 77 8 60 8Z" fill="#c69b48" stroke="#f4d98d" strokeWidth="3"/>
-     <path d="M60 15C47 15 37 24 36 37c-1 10 3 18 10 24 1-9 6-16 14-16s13 7 14 16c7-6 11-14 10-24-1-13-11-22-24-22Z" fill="#18251f" stroke="#f6e4bb" strokeWidth="1.8"/>
-     <path d="M45 31q7-6 14 0m2 0q7-6 14 0" fill="none" stroke="#f6e4bb" strokeWidth="2.6" strokeLinecap="round"/>
-     <ellipse cx="52" cy="33" rx="2.4" ry="3.3" fill="#f3c64e"/><ellipse cx="68" cy="33" rx="2.4" ry="3.3" fill="#f3c64e"/>
-     <path d="M56 42 60 46 64 42" fill="none" stroke="#f6e4bb" strokeWidth="2" strokeLinecap="round"/>
-     <path d="M60 47v9m0 0-5 7m5-7 5 7" fill="none" stroke="#f3c64e" strokeWidth="2.4" strokeLinecap="round"/>
-     <path d="M30 38q-8-5-10-14m70 14q8-5 10-14" fill="none" stroke="#f6e4bb" strokeWidth="2" strokeLinecap="round"/>
-     <path d="M39 73q-9 5-7 14m49-14q9 5 7 14M34 91q10 10 26 10m26-10q-10 10-26 10" fill="none" stroke="#f4d98d" strokeWidth="2.4" strokeLinecap="round"/>
-     <path d="M39 20l-5 9m19-14-1 9m25-4 5 9M37 82l8 2m30-2 8 2" stroke="#f6e4bb" strokeWidth="1.5" strokeLinecap="round" opacity=".85"/>
+    <svg className="king-cobra-mark" viewBox="0 0 120 110" role="img" aria-label="King cobra with flared hood and coiled body">
+     <defs><linearGradient id="kingCobraGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff0b8"/><stop offset=".55" stopColor="#c69b48"/><stop offset="1" stopColor="#f5d98d"/></linearGradient></defs>
+     <!-- Coiled lower body -->
+     <path d="M38 77C24 76 17 83 19 92c2 9 17 12 33 9 10-2 18-7 20-13 2-6-2-11-8-12" fill="none" stroke="url(#kingCobraGold)" strokeWidth="8" strokeLinecap="round"/>
+     <path d="M74 81c12-3 22 1 24 9 2 8-7 13-19 13-8 0-16-2-22-6" fill="none" stroke="#c69b48" strokeWidth="7" strokeLinecap="round"/>
+     <!-- Raised neck and unmistakable flared hood -->
+     <path d="M39 77C38 66 31 58 25 48 18 36 20 20 31 11 39 4 50 3 60 3s21 1 29 8c11 9 13 25 6 37-6 10-13 18-14 29" fill="#c69b48" stroke="#f4d98d" strokeWidth="3" strokeLinejoin="round"/>
+     <path d="M43 76c1-13-7-22-12-32-5-10-3-23 5-30 6-5 15-7 24-7s18 2 24 7c8 7 10 20 5 30-5 10-13 19-12 32" fill="#18251f" stroke="#f7e6b6" strokeWidth="2"/>
+     <!-- Hood markings -->
+     <path d="M30 23c8-7 17-9 30-9s22 2 30 9M27 34c8-6 17-8 25-8m41 8c-8-6-17-8-25-8" fill="none" stroke="#e8c875" strokeWidth="2.2" strokeLinecap="round"/>
+     <!-- Distinct cobra head -->
+     <path d="M43 32c0-10 7-17 17-17s17 7 17 17c0 9-7 15-17 18-10-3-17-9-17-18Z" fill="url(#kingCobraGold)" stroke="#fff0b8" strokeWidth="2"/>
+     <path d="M49 31q5-4 10 0m2 0q5-4 10 0" fill="none" stroke="#18251f" strokeWidth="2.5" strokeLinecap="round"/>
+     <ellipse cx="54" cy="32" rx="1.8" ry="2.8" fill="#101914"/><ellipse cx="66" cy="32" rx="1.8" ry="2.8" fill="#101914"/>
+     <path d="M57 39l3 3 3-3" fill="none" stroke="#18251f" strokeWidth="1.8" strokeLinecap="round"/>
+     <path d="M60 43v8m0 0-4 6m4-6 4 6" fill="none" stroke="#f3ce65" strokeWidth="2" strokeLinecap="round"/>
+     <!-- Scales and body detail -->
+     <path d="M34 53q5 4 10 3m32 0q5 1 10-3M31 88q17 7 35 0m-22 11q14 2 27-4" fill="none" stroke="#f6e4b0" strokeWidth="1.8" strokeLinecap="round" opacity=".9"/>
     </svg>
     <span className="brand-header-plaque">0KX</span>
    </a>
