@@ -56,25 +56,7 @@ export default function LandingSections({ onAuthChange, onRequestLoginDestinatio
  return <div className="landing-experience">
   <header className="brand-header" id="home">
    <a className="brand-header-logo" href="#home" aria-label="0KX home">
-    <svg className="king-cobra-mark" viewBox="0 0 120 110" role="img" aria-label="King cobra with flared hood and coiled body">
-     <defs><linearGradient id="kingCobraGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff0b8"/><stop offset=".55" stopColor="#c69b48"/><stop offset="1" stopColor="#f5d98d"/></linearGradient></defs>
-     {/* Coiled lower body */}
-     <path d="M38 77C24 76 17 83 19 92c2 9 17 12 33 9 10-2 18-7 20-13 2-6-2-11-8-12" fill="none" stroke="url(#kingCobraGold)" strokeWidth="8" strokeLinecap="round"/>
-     <path d="M74 81c12-3 22 1 24 9 2 8-7 13-19 13-8 0-16-2-22-6" fill="none" stroke="#c69b48" strokeWidth="7" strokeLinecap="round"/>
-     {/* Raised neck and unmistakable flared hood */}
-     <path d="M39 77C38 66 31 58 25 48 18 36 20 20 31 11 39 4 50 3 60 3s21 1 29 8c11 9 13 25 6 37-6 10-13 18-14 29" fill="#c69b48" stroke="#f4d98d" strokeWidth="3" strokeLinejoin="round"/>
-     <path d="M43 76c1-13-7-22-12-32-5-10-3-23 5-30 6-5 15-7 24-7s18 2 24 7c8 7 10 20 5 30-5 10-13 19-12 32" fill="#18251f" stroke="#f7e6b6" strokeWidth="2"/>
-     {/* Hood markings */}
-     <path d="M30 23c8-7 17-9 30-9s22 2 30 9M27 34c8-6 17-8 25-8m41 8c-8-6-17-8-25-8" fill="none" stroke="#e8c875" strokeWidth="2.2" strokeLinecap="round"/>
-     {/* Distinct cobra head */}
-     <path d="M43 32c0-10 7-17 17-17s17 7 17 17c0 9-7 15-17 18-10-3-17-9-17-18Z" fill="url(#kingCobraGold)" stroke="#fff0b8" strokeWidth="2"/>
-     <path d="M49 31q5-4 10 0m2 0q5-4 10 0" fill="none" stroke="#18251f" strokeWidth="2.5" strokeLinecap="round"/>
-     <ellipse cx="54" cy="32" rx="1.8" ry="2.8" fill="#101914"/><ellipse cx="66" cy="32" rx="1.8" ry="2.8" fill="#101914"/>
-     <path d="M57 39l3 3 3-3" fill="none" stroke="#18251f" strokeWidth="1.8" strokeLinecap="round"/>
-     <path d="M60 43v8m0 0-4 6m4-6 4 6" fill="none" stroke="#f3ce65" strokeWidth="2" strokeLinecap="round"/>
-     {/* Scales and body detail */}
-     <path d="M34 53q5 4 10 3m32 0q5 1 10-3M31 88q17 7 35 0m-22 11q14 2 27-4" fill="none" stroke="#f6e4b0" strokeWidth="1.8" strokeLinecap="round" opacity=".9"/>
-    </svg>
+    <img className="king-cobra-mark" src="/king-cobra.jpg" alt="Real king cobra with raised hood" />
     <span className="brand-header-plaque">0KX</span>
    </a>
   </header>
