@@ -56,15 +56,16 @@ export default function LandingSections({ onAuthChange, onRequestLoginDestinatio
  return <div className="landing-experience">
   <header className="brand-header" id="home">
    <a className="brand-header-logo" href="#home" aria-label="0KX home">
-    <svg className="cat-king-mark" viewBox="0 0 96 82" role="img" aria-label="Cat king emblem">
-     <path d="M12 30 7 5 30 19Q48 10 66 19L89 5 84 33Q92 47 82 62 69 78 48 78 25 78 13 62 3 47 12 30Z" fill="#171717" stroke="#e9b72c" strokeWidth="3"/>
-     <path d="m28 20 7-13 8 15m17-2 8-13 7 13" fill="#e9b72c" stroke="#e9b72c" strokeWidth="2"/>
-     <path d="m32 43 10 3m22-3-10 3" stroke="#f7d56b" strokeWidth="4" strokeLinecap="round"/>
-     <path d="M48 49 43 55 48 58 53 55Z" fill="#e9b72c"/>
-     <path d="M48 58q-8 9-16 0m16 0q8 9 16 0" fill="none" stroke="#e9b72c" strokeWidth="2.5" strokeLinecap="round"/>
-     <path d="M23 53 7 49m17 12L8 63m65-10 16-4m-17 16 16-2" stroke="#d8d8d8" strokeWidth="1.5" strokeLinecap="round"/>
-     <path d="m30 17 8-13 10 12L58 4l9 13-7 8H37Z" fill="#e9b72c" stroke="#171717" strokeWidth="2"/>
-     <circle cx="48" cy="13" r="3" fill="#fff0b4"/>
+    <svg className="lion-king-mark" viewBox="0 0 100 88" role="img" aria-label="Lion king emblem">
+     <path d="M50 4 60 10 73 7 79 20 92 28 87 42 94 55 82 64 77 79 62 78 50 86 38 78 23 79 18 64 6 55 13 42 8 28 21 20 27 7 40 10Z" fill="#c69b48" stroke="#f0d9a0" strokeWidth="2.5"/>
+     <path d="M50 15 63 20 74 31 76 46 69 64 59 73 50 77 41 73 31 64 24 46 26 31 37 20Z" fill="#18251f" stroke="#f6e4bb" strokeWidth="2"/>
+     <path d="m27 24-11-7 4 18m53-11 11-7-4 18" fill="#c69b48" stroke="#f0d9a0" strokeWidth="2"/>
+     <path d="M35 39q7-7 13 0m4 0q6-7 13 0" fill="none" stroke="#f0d9a0" strokeWidth="3" strokeLinecap="round"/>
+     <path d="m50 43-7 8 7 5 7-5Z" fill="#c69b48"/>
+     <path d="M50 56q-8 12-17 2m17-2q8 12 17 2" fill="none" stroke="#f0d9a0" strokeWidth="2.8" strokeLinecap="round"/>
+     <path d="m34 53-18-4m19 11-17 4m48-11 18-4m-19 11 17 4" stroke="#f0d9a0" strokeWidth="1.8" strokeLinecap="round"/>
+     <path d="m37 18 5-12 8 10 8-10 5 12-13 8Z" fill="#f0d9a0" stroke="#18251f" strokeWidth="2"/>
+     <circle cx="50" cy="15" r="2.8" fill="#fff7df"/>
     </svg>
     <span className="brand-header-plaque">0KX</span>
    </a>
