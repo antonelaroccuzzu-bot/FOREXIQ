@@ -130,7 +130,7 @@ export default function LandingSections({ onAuthChange, onRequestLoginDestinatio
     <a className="okx-location-card" href="https://www.google.com/maps/search/?api=1&query=160+W.+Santa+Clara+Street%2C+Suite+1200%2C+San+Jose%2C+California+95113%2C+USA" target="_blank" rel="noopener noreferrer"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85" alt="Modern office building representative image"/><div><span>UNITED STATES HEADQUARTERS</span><h4>160 W. Santa Clara Street</h4><p>160 W. Santa Clara Street, Suite 1200, San Jose, California 95113, USA.</p><b>Open in Google Maps ↗</b></div></a>
    </div>
    <div className="okx-google-map"><iframe title="OKX office locations map" src="https://www.google.com/maps?q=Eden+Plaza+Eden+Island+Seychelles&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade"/><iframe title="OKX San Jose headquarters map" src="https://www.google.com/maps?q=160+W+Santa+Clara+Street+San+Jose+California&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade"/></div>
-   <p className="okx-profile-note">This is an OKX company reference section. OKX is a separate company and is not the owner or operator of the 0KX platform.</p>
+   
   </section>
 
   <section className="contact-section" id="contact"><div><span className="section-overline">CUSTOMER SERVICE</span><h2>We're here to help.</h2><p>Ask the 0KX assistant for quick guidance or contact the admin team on WhatsApp for account-specific help.</p></div><a href="https://wa.me/2348108521685?text=Hello%200KX%20customer%20support" target="_blank" rel="noopener noreferrer" className="contact-whatsapp"><Headphones size={19}/> WhatsApp customer service <ArrowRight size={17}/></a></section>
