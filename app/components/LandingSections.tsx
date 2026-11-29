@@ -56,16 +56,15 @@ export default function LandingSections({ onAuthChange, onRequestLoginDestinatio
  return <div className="landing-experience">
   <header className="brand-header" id="home">
    <a className="brand-header-logo" href="#home" aria-label="0KX home">
-    <svg className="lion-king-mark" viewBox="0 0 100 88" role="img" aria-label="Lion king emblem">
-     <path d="M50 4 60 10 73 7 79 20 92 28 87 42 94 55 82 64 77 79 62 78 50 86 38 78 23 79 18 64 6 55 13 42 8 28 21 20 27 7 40 10Z" fill="#c69b48" stroke="#f0d9a0" strokeWidth="2.5"/>
-     <path d="M50 15 63 20 74 31 76 46 69 64 59 73 50 77 41 73 31 64 24 46 26 31 37 20Z" fill="#18251f" stroke="#f6e4bb" strokeWidth="2"/>
-     <path d="m27 24-11-7 4 18m53-11 11-7-4 18" fill="#c69b48" stroke="#f0d9a0" strokeWidth="2"/>
-     <path d="M35 39q7-7 13 0m4 0q6-7 13 0" fill="none" stroke="#f0d9a0" strokeWidth="3" strokeLinecap="round"/>
-     <path d="m50 43-7 8 7 5 7-5Z" fill="#c69b48"/>
-     <path d="M50 56q-8 12-17 2m17-2q8 12 17 2" fill="none" stroke="#f0d9a0" strokeWidth="2.8" strokeLinecap="round"/>
-     <path d="m34 53-18-4m19 11-17 4m48-11 18-4m-19 11 17 4" stroke="#f0d9a0" strokeWidth="1.8" strokeLinecap="round"/>
-     <path d="m37 18 5-12 8 10 8-10 5 12-13 8Z" fill="#f0d9a0" stroke="#18251f" strokeWidth="2"/>
-     <circle cx="50" cy="15" r="2.8" fill="#fff7df"/>
+    <svg className="king-cobra-mark" viewBox="0 0 100 88" role="img" aria-label="King cobra emblem">
+     <path d="M50 5C31 5 17 17 13 35c-3 15 4 28 17 34l-2 13 13-7 9 8 9-8 13 7-2-13c13-6 20-19 17-34C83 17 69 5 50 5Z" fill="#c69b48" stroke="#f0d9a0" strokeWidth="2.5"/>
+     <path d="M50 13C35 13 25 24 24 39c-1 12 6 21 17 27l9 8 9-8c11-6 18-15 17-27C75 24 65 13 50 13Z" fill="#18251f" stroke="#f6e4bb" strokeWidth="2"/>
+     <path d="M25 29C12 25 8 16 10 9c12 2 20 9 23 20m42 0c3-11 11-18 23-20 2 7-2 16-15 20" fill="none" stroke="#f0d9a0" strokeWidth="4" strokeLinecap="round"/>
+     <path d="M34 39q7-6 13 0m6 0q6-6 13 0" fill="none" stroke="#f0d9a0" strokeWidth="3.2" strokeLinecap="round"/>
+     <circle cx="41" cy="40" r="2.3" fill="#e7bd3e"/><circle cx="59" cy="40" r="2.3" fill="#e7bd3e"/>
+     <path d="m50 44-7 8 7 5 7-5Z" fill="#c69b48"/>
+     <path d="M39 60q11 7 22 0" fill="none" stroke="#f0d9a0" strokeWidth="2.8" strokeLinecap="round"/>
+     <path d="M50 57v12m0 0-5 7m5-7 5 7" fill="none" stroke="#e7bd3e" strokeWidth="2.4" strokeLinecap="round"/>
     </svg>
     <span className="brand-header-plaque">0KX</span>
    </a>
@@ -107,7 +106,7 @@ export default function LandingSections({ onAuthChange, onRequestLoginDestinatio
 
 
   <section className="okx-reference-section" id="okx-company-profile">
-   <div className="okx-profile-heading"><span className="section-overline">COMPANY REFERENCE</span><h2>OKX – Company Profile, Headquarters, History &amp; Top Executives</h2><p><strong>OKX</strong><br/>Global Cryptocurrency Exchange &amp; Web3 Company<br/>Established 2017<br/>Official website: <a href="https://www.okx.com" target="_blank" rel="noopener noreferrer">www.okx.com</a></p></div>
+   <div className="okx-profile-heading"><span className="section-overline">COMPANY REFERENCE</span><h2>OKX – Company Profile, Headquarters, History &amp; Top Executives</h2><p><strong>OKX</strong><br/>Global Cryptocurrency Exchange &amp; Web3 Company<br/>Established 2017<br/></p></div>
    <div className="okx-profile-grid">
     <article><h3>1. Where is OKX located?</h3><p>OKX operates internationally and has offices in several countries.</p><p>Its global operations have been associated with Seychelles, while its US business has a separate headquarters.</p><h4>Seychelles office</h4><p>Suite 202, 2nd Floor, Eden Plaza, Eden Island, Victoria, Mahé, Seychelles.</p><p>Reported operating office address. This is not necessarily a registered address for every OKX legal entity.</p><h4>United States headquarters</h4><p>160 W. Santa Clara Street, Suite 1200, San Jose, California 95113, USA.</p><p>US headquarters, established in 2025.</p><p>Important: OKX has multiple legal entities and regional offices. It has also described itself as a global company without one central worldwide headquarters.</p></article>
     <article><h3>2. When was OKX created?</h3><p>Founder: Star Xu<br/>Year founded: 2017<br/>Company: Originally launched as OKEx, later renamed OKX.</p><ul><li>2017 – OKX was founded.</li><li>2018 – The company expanded its cryptocurrency exchange services.</li><li>2021 – OKEx rebranded to OKX.</li><li>2022 onwards – Expanded its Web3 wallet, blockchain and decentralised finance ecosystem.</li><li>2025 – Established its US headquarters in San Jose.</li></ul></article>
